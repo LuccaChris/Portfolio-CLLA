@@ -243,12 +243,36 @@
                         <h2 class="text-3xl font-bold">Meus Projetos</h2>
                     </div>
 
+                </div>
+
+                <article class="project-feature" aria-labelledby="studiobook-project-title">
+                    <div class="project-feature-copy">
+                        <span class="projects-subtitle">PROJETO EM DESTAQUE</span>
+                        <h3 id="studiobook-project-title">CLLA StudioBook</h3>
+                        <p>SaaS de agendamentos para salões e clínicas. Clientes agendam sem criar conta,
+                            e cada estabelecimento gerencia seus horários e serviços no próprio painel.</p>
+                        <p class="project-stack">ASP.NET Core · PostgreSQL · Next.js</p>
+                        <p class="project-stage">Web no ar · Android em teste</p>
+                        <div class="project-links">
+                            <a class="project-demo-link" href="https://studiobook.clla-it.com/s/barbearia-lopes"
+                                target="_blank" rel="noopener noreferrer">Ver demo web ↗</a>
+                            <a href="https://github.com/LuccaChris/clla-studiobook"
+                                target="_blank" rel="noopener noreferrer">GitHub →</a>
+                        </div>
+                    </div>
+                    <img class="project-feature-image" src="assets/studiobook-demo.webp"
+                        width="960" height="645" loading="lazy" decoding="async"
+                        alt="Tela de agendamento da Barbearia Lopes no StudioBook, com seleção de serviço e calendário">
+                </article>
+
+                <div class="projects-header projects-others-header">
+                    <h3 class="text-xl font-semibold">Mais projetos</h3>
                     <div class="carousel-controls">
-                        <button id="projectPrev" type="button" aria-label="Projeto anterior" class="carousel-button">
+                        <button id="projectPrev" type="button" aria-label="Projeto anterior" aria-controls="projectCarousel" class="carousel-button" disabled>
                             ←
                         </button>
 
-                        <button id="projectNext" type="button" aria-label="Próximo projeto" class="carousel-button">
+                        <button id="projectNext" type="button" aria-label="Próximo projeto" aria-controls="projectCarousel" class="carousel-button">
                             →
                         </button>
                     </div>
@@ -306,15 +330,10 @@
                         <h3>Site organizacional</h3>
 
                         <p>
-                            Projeto de site institucional com demonstração
-                            disponível para navegação.
+                            Site institucional para apresentar informações e atividades da organização.
                         </p>
 
                         <div class="project-links">
-
-                            <a href="https://luccachris.github.io/ippf/" target="_blank" rel="noopener noreferrer">
-                                Ver projeto ↗
-                            </a>
 
                             <a href="https://github.com/LuccaChris/ippf" target="_blank" rel="noopener noreferrer">
                                 GitHub →

@@ -197,32 +197,37 @@ document.addEventListener("DOMContentLoaded", () => {
   projectNext?.addEventListener("click", () => {
     projectCarousel?.scrollBy({
       left: getProjectScrollAmount(),
-      behavior: "smooth",
+      behavior: "auto",
     });
   });
 
   projectPrev?.addEventListener("click", () => {
     projectCarousel?.scrollBy({
       left: -getProjectScrollAmount(),
-      behavior: "smooth",
+      behavior: "auto",
     });
   });
 
-  projectCarousel?.addEventListener("scroll", () => {
-    if (!projectCarousel || !carouselProgress) {
-      return;
+  const syncCarousel = () => {
+    if (!projectCarousel) return;
+
+    const maxScroll = Math.max(0, projectCarousel.scrollWidth - projectCarousel.clientWidth);
+    const offset = Math.max(0, Math.min(projectCarousel.scrollLeft, maxScroll));
+    const edgeTolerance = 2;
+    if (projectPrev) projectPrev.disabled = offset <= edgeTolerance;
+    if (projectNext) projectNext.disabled = maxScroll - offset <= edgeTolerance;
+
+    if (carouselProgress) {
+      const progress = maxScroll > edgeTolerance ? offset / maxScroll : 0;
+      carouselProgress.style.transform = `translateX(${progress * 300}%)`;
     }
+  };
 
-    const maxScroll = projectCarousel.scrollWidth - projectCarousel.clientWidth;
-
-    if (maxScroll <= 0) {
-      carouselProgress.style.transform = "translateX(0%)";
-
-      return;
-    }
-
-    const progress = projectCarousel.scrollLeft / maxScroll;
-
-    carouselProgress.style.transform = `translateX(${progress * 300}%)`;
-  });
+  projectCarousel?.addEventListener("scroll", syncCarousel, { passive: true });
+  if (projectCarousel && typeof ResizeObserver === "function") {
+    new ResizeObserver(syncCarousel).observe(projectCarousel);
+  } else {
+    window.addEventListener("resize", syncCarousel);
+  }
+  syncCarousel();
 });
