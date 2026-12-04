@@ -39,7 +39,8 @@ public class FormularioController : ControllerBase
                 return StatusCode(502, new { mensagem = "Não foi possível entregar a mensagem." });
 
             using var result = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
-            if (!result.RootElement.TryGetProperty("ok", out var ok) || ok.ValueKind != JsonValueKind.True)
+            if (result.RootElement.ValueKind != JsonValueKind.Object ||
+                !result.RootElement.TryGetProperty("ok", out var ok) || ok.ValueKind != JsonValueKind.True)
                 return StatusCode(502, new { mensagem = "Não foi possível confirmar a entrega." });
 
             return Ok(new { sucesso = true, mensagem = "Mensagem enviada!" });
