@@ -15,8 +15,13 @@ internal static class PortfolioApplication
         });
         configure?.Invoke(builder);
 
-        // The provider's URL contains a token; never log its full request URL.
-        builder.Services.AddHttpClient("Telegram", client => client.Timeout = TimeSpan.FromSeconds(10))
+        // The key is set on each provider request; disable client logging.
+        builder.Services.AddHttpClient("Resend", client =>
+        {
+            client.BaseAddress = new Uri("https://api.resend.com");
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.MaxResponseContentBufferSize = 65536;
+        })
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
             .RemoveAllLoggers();
 

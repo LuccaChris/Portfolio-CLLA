@@ -1,6 +1,8 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using System.Net.Http.Headers;
+using System.Net.Mail;
 using System.Text.Json;
 
 [ApiController]
@@ -12,7 +14,7 @@ public class FormularioController : ControllerBase
 
     public FormularioController(IHttpClientFactory factory, IConfiguration configuration)
     {
-        _httpClient = factory.CreateClient("Telegram");
+        _httpClient = factory.CreateClient("Resend");
         _configuration = configuration;
     }
 
@@ -21,41 +23,66 @@ public class FormularioController : ControllerBase
     [RequestSizeLimit(32768)]
     public async Task<IActionResult> EnviarMensagem([FromBody] Mensagem mensagem, CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(mensagem.Nome) || mensagem.Conteudo.Trim().Length < 10)
+        var nome = mensagem.Nome.Trim();
+        var conteudo = mensagem.Conteudo.Trim();
+        var replyTo = mensagem.Email.Trim();
+        if (nome.Length == 0 || conteudo.Length < 10)
             return BadRequest(new { mensagem = "Preencha o nome e uma mensagem com pelo menos 10 caracteres." });
 
-        var botToken = _configuration["TELEGRAM_BOT_TOKEN"];
-        var chatId = _configuration["TELEGRAM_CHAT_ID"];
-        if (string.IsNullOrWhiteSpace(botToken) || string.IsNullOrWhiteSpace(chatId))
+        if (!IsSingleAddress(replyTo))
+            return BadRequest(new { mensagem = "Informe um único endereço de e-mail válido." });
+
+        var apiKey = _configuration["RESEND_API_KEY"]?.Trim();
+        var sender = _configuration["Contact:EmailFrom"]?.Trim();
+        var recipient = _configuration["Contact:EmailTo"]?.Trim();
+        if (string.IsNullOrEmpty(apiKey) || !apiKey.StartsWith("re_", StringComparison.Ordinal)
+            || apiKey.Any(c => char.IsWhiteSpace(c) || char.IsControl(c))
+            || !IsSingleAddress(sender) || !IsSingleAddress(recipient))
             return StatusCode(503, new { mensagem = "Contato temporariamente indisponível." });
 
-        var texto = $"📬 Nova mensagem do portfólio:\n\n👤 {mensagem.Nome.Trim()}\n📧 {mensagem.Email.Trim()}\n📝 {mensagem.Conteudo.Trim()}";
+        // Only the reply address and message content come from the visitor.
+        var body = $"Nova mensagem enviada pelo formulário do portfólio.\n\nNome: {nome}\nE-mail informado: {replyTo}\n\nMensagem:\n{conteudo}";
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/emails");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+        request.Content = JsonContent.Create(new
+        {
+            from = $"CLLA IT <{sender}>",
+            to = new[] { recipient },
+            reply_to = replyTo,
+            subject = "Novo contato pelo portfólio CLLA IT",
+            text = body
+        });
         try
         {
-            using var response = await _httpClient.PostAsJsonAsync(
-                $"https://api.telegram.org/bot{botToken}/sendMessage",
-                new { chat_id = chatId, text = texto }, cancellationToken);
+            using var response = await _httpClient.SendAsync(request, cancellationToken);
             if (!response.IsSuccessStatusCode)
                 return StatusCode(502, new { mensagem = "Não foi possível entregar a mensagem." });
 
-            using var result = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
+            using var result = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(cancellationToken));
             if (result.RootElement.ValueKind != JsonValueKind.Object ||
-                !result.RootElement.TryGetProperty("ok", out var ok) || ok.ValueKind != JsonValueKind.True)
-                return StatusCode(502, new { mensagem = "Não foi possível confirmar a entrega." });
+                !result.RootElement.TryGetProperty("id", out var id) || id.ValueKind != JsonValueKind.String ||
+                string.IsNullOrWhiteSpace(id.GetString()))
+                return StatusCode(502, new { mensagem = "Não foi possível confirmar o envio." });
 
-            return Ok(new { sucesso = true, mensagem = "Mensagem enviada!" });
+            return Ok(new { sucesso = true, mensagem = "Mensagem aceita para envio." });
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            return StatusCode(504, new { mensagem = "O serviço de mensagens demorou para responder." });
+            return StatusCode(504, new { mensagem = "O serviço de e-mail demorou para responder." });
         }
         catch (HttpRequestException)
         {
-            return StatusCode(502, new { mensagem = "Serviço de mensagens indisponível." });
+            return StatusCode(502, new { mensagem = "Serviço de e-mail indisponível." });
         }
         catch (JsonException)
         {
-            return StatusCode(502, new { mensagem = "Resposta inválida do serviço de mensagens." });
+            return StatusCode(502, new { mensagem = "Resposta inválida do serviço de e-mail." });
         }
     }
+
+    private static bool IsSingleAddress(string? value) =>
+        !string.IsNullOrWhiteSpace(value) &&
+        !value.Any(char.IsControl) &&
+        MailAddress.TryCreate(value, out var address) &&
+        string.Equals(address.Address, value, StringComparison.Ordinal);
 }
