@@ -1,76 +1,181 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christian Amaral | Currículo</title>
-<meta name="description" content="Currículo de Christian Amaral, com foco em desenvolvimento back-end júnior em C# e .NET.">
-<link rel="canonical" href="https://clla-it.com/cv/">
-<link rel="icon" type="image/png" href="../assets/clla-favicon-light.png">
-<style>
-:root{color-scheme:light;--ink:#172b29;--muted:#455b56;--green:#0c5b49;--line:#c9dad4}
-*{box-sizing:border-box}
-body{margin:0;background:#edf3ef;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
-a{color:var(--green);text-underline-offset:.2em;overflow-wrap:anywhere}
-a:focus-visible{outline:3px solid #0c5b49;outline-offset:4px}
-.actions,main{width:min(100% - 32px, 780px);margin-inline:auto}
-.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
-.download{padding:9px 14px;border-radius:7px;background:var(--green);color:white;font-weight:bold;text-decoration:none}
-main{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,5vw,48px);margin-bottom:32px}
-header{padding-bottom:14px;border-bottom:3px solid var(--green)}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.12;letter-spacing:-.03em}
-.goal{font-size:1.08em;font-weight:bold;color:var(--green);margin-top:5px}
-.location{color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px;margin-top:4px}
-section{margin-top:17px}
-h2{font-size:.9em;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
-h3{font-size:1em}
-.meta{color:var(--muted)}
-ul{margin:4px 0 0;padding-left:1.2em}
-li+li{margin-top:3px}
-.previous{margin-top:5px}
-@page{size:A4;margin:18mm 19mm}
-@media print{
-body{background:white;color:#162523;font-size:11.2pt;line-height:1.42}
-.actions{display:none}
-main{width:auto;margin:0;padding:0;border:0;border-radius:0}
-h1{font-size:28pt}
-header{padding-bottom:10pt}
-section{margin-top:12pt;break-inside:avoid}
-h2{margin-bottom:3pt}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Amaral - Currículo</title>
+    <link rel="canonical" href="https://clla-it.com/cv/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/cv_style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/clla-favicon-light.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/clla-favicon-light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/clla-favicon-dark.png" media="(prefers-color-scheme: dark)">
 </head>
+
 <body>
-<nav class="actions" aria-label="Ações do currículo">
-<a href="../">← Portfólio</a>
-<a class="download" href="../assets/curriculo/Christian-Amaral-Curriculo.pdf" download>Baixar PDF</a>
-</nav>
-<main>
-<header>
-<h1>Christian Amaral</h1>
-<p class="goal">Objetivo: Desenvolvedor Back-end Júnior | C# e .NET</p>
-<p class="location">Guarulhos, SP</p>
-<p class="links"><a href="mailto:chris_lla@hotmail.com">chris_lla@hotmail.com</a> <a href="https://clla-it.com/#projetos">Portfólio</a> <a href="https://github.com/LuccaChris">GitHub</a> <a href="https://www.linkedin.com/in/christian-amaral-3815b820b/">LinkedIn</a></p>
-</header>
-<section aria-labelledby="resumo"><h2 id="resumo">Resumo</h2><p>Tecnólogo em Análise e Desenvolvimento de Sistemas e Técnico de Suporte de TI Júnior na Rodonaves. Desenvolvo projetos próprios com C#, ASP.NET Core, APIs REST e PostgreSQL. Busco minha primeira oportunidade profissional em desenvolvimento back-end .NET.</p></section>
-<section aria-labelledby="projetos"><h2 id="projetos">Projeto em destaque</h2>
-<h3>StudioBook</h3>
-<p>Sistema de agendamentos online para salões e clínicas.</p>
-<p class="links"><a href="https://studiobook.clla-it.com/">Demonstração</a> <a href="https://github.com/LuccaChris/clla-studiobook">Código</a></p>
-<ul><li>Desenvolvi uma API REST em ASP.NET Core 10 com PostgreSQL para consultar disponibilidade, reservar horários e gerenciar agendamentos.</li><li>Implementei regras para impedir reservas sobrepostas e limitar o acesso administrativo aos dados do próprio salão. Validei esses fluxos com testes de integração.</li></ul>
-</section>
-<section aria-labelledby="experiencia"><h2 id="experiencia">Experiência profissional</h2>
-<h3>Rodonaves Transportes e Encomendas</h3>
-<p class="meta">Técnico de Suporte de TI Júnior (N1) · set/2023 – atual</p>
-<ul><li>Faço triagem e acompanho chamados de usuários da matriz e das filiais, investigando falhas em sistemas corporativos.</li><li>Reproduzo problemas quando possível e documento os passos e as evidências para orientar o atendimento ou o encaminhamento ao N2.</li></ul>
-<p class="previous">Experiência anterior na empresa: Auxiliar de Transporte (set/2021 – set/2023).</p>
-</section>
-<section aria-labelledby="formacao"><h2 id="formacao">Formação</h2>
-<h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3><p class="meta">Centro Universitário ENIAC · Concluído</p>
-</section>
-<section aria-labelledby="habilidades"><h2 id="habilidades">Tecnologias</h2><p>C#, ASP.NET Core, .NET 10, APIs REST, PostgreSQL, SQL, Git/GitHub e testes de integração.</p></section>
-</main>
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <!-- Print Button -->
+        <div class="flex justify-between mb-6 no-print">
+            <a href="../index.html" class="bg-teal-900 text-white px-4 py-2 rounded-lg">← Voltar ao portfólio</a>
+            <a href="../assets/curriculo/Christian-Amaral-Curriculo.pdf" download="Christian_Amaral_Curriculo.pdf"
+                class="print-button bg-teal-900 hover:bg-teal-800 text-white px-4 py-2 rounded-lg flex items-center gap-2"><i
+                    class="fas fa-download" aria-hidden="true"></i> Baixar currículo PDF</a>
+        </div>
+
+        <!-- Header -->
+        <header class="section bg-gradient-to-r from-teal-900 to-teal-950 text-white rounded-xl p-8 mb-8 shadow-lg">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold mb-2">Christian Amaral</h1>
+                    <h2 class="text-xl md:text-2xl font-medium opacity-90">Objetivo: Desenvolvedor Back-end Júnior | C# e .NET</h2>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt w-5 text-center"></i>
+                        <span>Guarulhos, SP, Brasil</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-envelope w-5 text-center"></i>
+                        <a href="mailto:chris_lla@hotmail.com" class="hover:underline">chris_lla@hotmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fab fa-linkedin w-5 text-center"></i>
+                        <a href="https://www.linkedin.com/in/christian-amaral-3815b820b/" target="_blank"
+                            class="hover:underline">linkedin.com/in/christian</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- About Section -->
+                <section class="section bg-white rounded-xl p-6 shadow"
+                    style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2 text-teal-700">
+                        <i class="fas fa-user"></i> Sobre
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Tecnólogo em Análise e Desenvolvimento de Sistemas e Técnico de Suporte de TI Júnior na Rodonaves. Desenvolvo projetos próprios com C#, ASP.NET Core, APIs REST e PostgreSQL. Busco minha primeira oportunidade profissional em desenvolvimento back-end .NET.
+                    </p>
+                </section>
+
+                <!-- Project -->
+                <section class="section bg-white rounded-xl p-6 shadow">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2 text-teal-700">
+                        <i class="fas fa-laptop-code" aria-hidden="true"></i> Projeto em destaque
+                    </h3>
+                    <h4 class="font-semibold text-lg">StudioBook</h4>
+                    <p class="text-gray-700">Sistema de agendamentos online para salões e clínicas.</p>
+                    <ul class="list-disc text-gray-600 pl-5 mt-2 space-y-1">
+                        <li>Desenvolvi uma API REST em ASP.NET Core 10 com PostgreSQL para consultar disponibilidade, reservar horários e gerenciar agendamentos.</li>
+                        <li>Implementei regras para impedir reservas sobrepostas e limitar o acesso administrativo aos dados do próprio salão. Validei esses fluxos com testes de integração.</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mt-4 text-teal-900 font-medium">
+                        <a class="underline" href="https://studiobook.clla-it.com/">Demonstração</a>
+                        <a class="underline" href="https://github.com/LuccaChris/clla-studiobook">Código no GitHub</a>
+                    </div>
+                </section>
+
+                <!-- Experience Section -->
+                <section class="section bg-white rounded-xl p-6 shadow"
+                    style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-2 text-teal-900">
+                        <i class="fas fa-briefcase"></i> Experiência Profissional
+                    </h3>
+
+                    <div class="space-y-8">
+                        <!-- Current Job -->
+                        <div class="timeline-item pb-6  ">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1 mb-2 ">
+                                <h4 class="font-semibold text-lg">Rodonaves Transportes e Encomendas LTDA</h4>
+                                <span class="text-teal-600 font-medium text-sm md:text-base">Setembro de 2023
+                                    Presente</span>
+                            </div>
+                            <h5 class="font-medium text-gray-700 mb-2">Técnico de Suporte de TI Júnior (N1)</h5>
+                            <ul class="list-disc text-gray-600 pl-5 space-y-1">
+                                <li>Faço triagem e acompanho chamados de usuários da matriz e das filiais, investigando falhas em sistemas corporativos.</li>
+                                <li>Reproduzo problemas quando possível e documento os passos e as evidências para orientar o atendimento ou o encaminhamento ao N2.</li>
+                            </ul>
+
+                            <div class="mt-4">
+                                <h5 class="font-medium text-gray-700 mb-2">Anterior: Auxiliar de Transporte</h5>
+                                <span class="text-teal-600 font-medium text-sm block mb-2">Setembro de 2021 - Setembro
+                                    de 2023</span>
+                                <ul class="list-disc list-inside text-gray-600 ml-2">
+                                    <li>Colaboração em equipes para assegurar a logística eficiente de encomendas,
+                                        fortalecendo habilidades de trabalho em equipe e comunicação.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Education Section -->
+                <section class="section bg-white rounded-xl p-6 shadow"
+                    style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2 text-teal-700">
+                        <i class="fas fa-graduation-cap"></i> Educação
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-medium">Tecnólogo em Análise e Desenvolvimento de Sistemas</h4>
+                            <p class="text-teal-600 text-sm">Centro Universitário ENIAC · Concluído</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Courses Section -->
+                <section class="section bg-white rounded-xl p-6 shadow"
+                    style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2 text-teal-700">
+                        <i class="fas fa-certificate"></i> Cursos
+                    </h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Lógica de Programação</li>
+                        <li>C#</li>
+                    </ul>
+                </section>
+
+                <!-- Skills Section -->
+                <section class="section bg-white rounded-xl p-6 shadow"
+                    style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2 text-teal-700">
+                        <i class="fas fa-code"></i> Habilidades
+                    </h3>
+
+                    <div class="space-y-5">
+                        <div><h4 class="font-medium mb-2">Back-end</h4><div class="flex flex-wrap gap-2"><span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">C#</span>
+<span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">ASP.NET Core</span>
+<span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">.NET 10</span>
+<span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">APIs REST</span></div></div>
+                        <div><h4 class="font-medium mb-2">Banco de Dados</h4><div class="flex flex-wrap gap-2"><span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">PostgreSQL</span>
+<span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">SQL</span></div></div>
+                        <div><h4 class="font-medium mb-2">Ferramentas e práticas</h4><div class="flex flex-wrap gap-2"><span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">Git/GitHub</span>
+<span class="bg-teal-900 text-teal-100 px-3 py-1 rounded-full text-sm">Testes de integração</span></div></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-gray-500 text-sm no-print">
+            <p>© <span data-current-year>2026</span> Christian Amaral - Currículo</p>
+        </footer>
+    </div>
+
+    <script src="../script/main.js"></script>
+
 </body>
+
+
 </html>
